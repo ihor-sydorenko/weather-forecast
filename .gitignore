@@ -38,3 +38,6 @@ out/
 
 # macOS system files
 .DS_Store
+
+# .gitignore
+.env
