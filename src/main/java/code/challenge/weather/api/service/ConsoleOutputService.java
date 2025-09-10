@@ -5,7 +5,7 @@ import code.challenge.weather.api.dto.WeatherForecastData;
 import org.springframework.stereotype.Service;
 
 @Service
-public class PrintTableServiceImpl implements PrintTableService {
+public class ConsoleOutputService implements OutputService {
     private static final String NOT_AVAILABLE = "N/A";
     private static final String ROW_FORMAT = "| %-11s | %-20s |%n";
     private static final String LINE = "+-------------+----------------------+";

@@ -5,12 +5,11 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PrintTableServiceImplTest {
-    private final PrintTableServiceImpl target = new PrintTableServiceImpl();
+class ConsoleOutputServiceTest {
+    private final ConsoleOutputService target = new ConsoleOutputService();
 
     @Test
     void shouldDisplayWeatherDataAndNotFail() {
         assertDoesNotThrow(() -> target.printForecastTable(TestUtil.buildWeatherForecastData()));
     }
-
 }

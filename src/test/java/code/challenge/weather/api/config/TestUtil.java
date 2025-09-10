@@ -20,28 +20,28 @@ public class TestUtil {
     public static WeatherForecastData buildWeatherForecastData() {
         Map<String, Map<String, WeatherData>> forecastData = new LinkedHashMap<>();
         forecastData.put(CITY_1, Map.of(
-            NEXT_DATE, WeatherData.builder()
-                .day(buildDefaultDay())
-                .windDirection(NORTH_WIND_DIRECTION)
-                .build()
+                NEXT_DATE, WeatherData.builder()
+                        .day(buildDefaultDay())
+                        .windDirection(NORTH_WIND_DIRECTION)
+                        .build()
         ));
 
         forecastData.put(CITY_2, Map.of(
-            NEXT_DATE, WeatherData.builder()
-                .day(buildDefaultDay())
-                .windDirection(NOT_AVAILABLE)
-                .build()
+                NEXT_DATE, WeatherData.builder()
+                        .day(buildDefaultDay())
+                        .windDirection(NOT_AVAILABLE)
+                        .build()
         ));
 
         return WeatherForecastData.builder()
-            .forecastData(forecastData)
-            .build();
+                .forecastData(forecastData)
+                .build();
     }
 
     public static Day buildDefaultDay() {
         return Day.builder()
-            .maxTemp(MAX_TEMP)
-            .minTemp(MIN_TEMP)
-            .build();
+                .maxTemp(MAX_TEMP)
+                .minTemp(MIN_TEMP)
+                .build();
     }
 }

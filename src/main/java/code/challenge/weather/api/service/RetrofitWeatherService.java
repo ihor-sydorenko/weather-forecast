@@ -12,11 +12,9 @@ import code.challenge.weather.api.dto.WeatherResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-
 @Service
 @RequiredArgsConstructor
-public class RetrofitWeatherServiceImpl implements WeatherService {
-
+public class RetrofitWeatherService implements WeatherService {
     private static final String NOT_AVAILABLE = "N/A";
     private static final int TOMORROW_DAY_INDEX = 1;
 

@@ -1,5 +1,8 @@
 package code.challenge.weather.api.service;
 
+import java.util.List;
+import java.util.Set;
+
 import code.challenge.weather.api.dto.Forecast;
 import code.challenge.weather.api.dto.ForecastDay;
 import code.challenge.weather.api.dto.Hour;
@@ -10,9 +13,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.List;
-import java.util.Set;
 
 import static code.challenge.weather.api.config.TestUtil.CITY_1;
 import static code.challenge.weather.api.config.TestUtil.CITY_2;
@@ -25,14 +25,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class RetrofitWeatherServiceImplTest {
-
+class RetrofitWeatherServiceTest {
     private static final double DEFAULT_WIND_SPEED = 10.0;
 
     @Mock
     private RetrofitClientService clientService;
     @InjectMocks
-    private RetrofitWeatherServiceImpl target;
+    private RetrofitWeatherService target;
 
     @Test
     void shouldReturnForecastDataWhenCitiesProvided() {
@@ -50,44 +49,44 @@ class RetrofitWeatherServiceImplTest {
 
     private static WeatherResponse buildWeatherResponse() {
         ForecastDay todayForecastDay = ForecastDay.builder()
-            .date(CURRENT_DAY)
-            .build();
+                .date(CURRENT_DAY)
+                .build();
         ForecastDay tomorrowForecastDay = ForecastDay.builder()
-            .date(NEXT_DATE)
-            .hour(List.of(Hour.builder()
-                    .windSpeed(DEFAULT_WIND_SPEED)
-                    .windDirection(NORTH_WIND_DIRECTION)
-                    .build()))
-            .day(buildDefaultDay())
-            .build();
+                .date(NEXT_DATE)
+                .hour(List.of(Hour.builder()
+                        .windSpeed(DEFAULT_WIND_SPEED)
+                        .windDirection(NORTH_WIND_DIRECTION)
+                        .build()))
+                .day(buildDefaultDay())
+                .build();
 
         Forecast forecast = Forecast.builder()
-            .forecastday(List.of(todayForecastDay,
-                tomorrowForecastDay))
-            .build();
+                .forecastday(List.of(todayForecastDay,
+                        tomorrowForecastDay))
+                .build();
 
         return WeatherResponse.builder()
-            .forecast(forecast)
-            .build();
+                .forecast(forecast)
+                .build();
     }
 
     private static WeatherResponse buildNAWeatherResponse() {
         ForecastDay todayForecastDay = ForecastDay.builder()
-            .date(CURRENT_DAY)
-            .build();
+                .date(CURRENT_DAY)
+                .build();
         ForecastDay tomorrowForecastDay = ForecastDay.builder()
-            .date(NEXT_DATE)
-            .hour(List.of())
-            .day(buildDefaultDay())
-            .build();
+                .date(NEXT_DATE)
+                .hour(List.of())
+                .day(buildDefaultDay())
+                .build();
 
         Forecast forecast = Forecast.builder()
-            .forecastday(List.of(todayForecastDay,
-                tomorrowForecastDay))
-            .build();
+                .forecastday(List.of(todayForecastDay,
+                        tomorrowForecastDay))
+                .build();
 
         return WeatherResponse.builder()
-            .forecast(forecast)
-            .build();
+                .forecast(forecast)
+                .build();
     }
 }

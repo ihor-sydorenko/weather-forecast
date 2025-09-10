@@ -12,13 +12,13 @@ import org.springframework.stereotype.Component;
 public class StartupListener {
     private final ForecastProperties weatherProperties;
     @Autowired
-    private final PrintTableService printTableService;
+    private final OutputService outputService;
     @Autowired
     private WeatherService weatherService;
 
     @EventListener(ApplicationReadyEvent.class)
     public void outputToSTDOUT() {
-        printTableService.printForecastTable(
+        outputService.printForecastTable(
                 weatherService.getForecastData(weatherProperties.getCities()));
     }
 }
